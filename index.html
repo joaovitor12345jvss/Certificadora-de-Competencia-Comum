@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="pt-BR">
 
 <head>
     <meta charset="UTF-8">
@@ -45,6 +45,11 @@
             <button class="nav-btn" onclick="mudarSeccao('tema', event)"> Modo Escuro</button>
             <button class="nav-btn" onclick="mudarSeccao('lupa-sec', event)"> Lupa</button>
             <button class="nav-btn" onclick="mudarSeccao('narrador-sec', event)"> Narrador</button>
+
+            <button class="nav-btn" onclick="mudarSeccao('videoaulas', event)">Videoaulas</button>
+            <button class="nav-btn" onclick="mudarSeccao('quiz', event)">Quiz</button>
+            <button class="nav-btn" onclick="mudarSeccao('verificador', event)">Verificador</button>
+            <button class="nav-btn" onclick="mudarSeccao('checklist', event)">Checklist</button>
         </nav>
     </header>
 
@@ -103,8 +108,9 @@
         <section id="imagens" class="secao-spa">
             <div class="desafio">
                 <h2> Prática de Código: O Desafio do Texto Alternativo</h2>
-                <p>As imagens precisam de descrições em texto para utilizadores com deficiência visual. Sem o atributo
-                    <code>alt</code>, o leitor lê apenas o nome técnico do ficheiro.
+                <p>As imagens precisam de descrições em texto para utilizadores com deficiência visual. Quando uma
+                    imagem informativa não possui uma descrição adequada, pessoas que utilizam leitores de tela podem
+                    perder informações importantes.
                 </p>
 
                 <div class="comparacao-grid">
@@ -112,15 +118,17 @@
                         <h3>❌ Sem Descrição</h3>
                         <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300" alt="" width="180"
                             class="imagem-exemplo">
-                        <p><strong>Leitor lê:</strong> <em>"IMG_994.jpg"</em> (Inútil para cegos)</p>
-                        <pre><code>&lt;img src="foto.jpg"&gt;</code></pre>
+                        <p><strong>Com alt vazio:</strong> leitores de tela normalmente ignoram a imagem. Isso é
+                            adequado apenas quando ela é decorativa.</p>
+                        <pre><code>&lt;img src="foto.jpg" alt=""&gt;</code></pre>
                     </div>
 
                     <div class="caixa-exemplo sucesso">
                         <h3>✅ Com Atributo <code>alt</code></h3>
                         <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300"
                             alt="Retrato de uma mulher jovem a sorrir ao ar livre." width="180" class="imagem-exemplo">
-                        <p><strong>Leitor lê:</strong> <em>"Retrato de uma mulher jovem."</em></p>
+                        <p><strong>Descrição fornecida:</strong> leitores de tela podem anunciar o texto alternativo da
+                            imagem.</p>
                         <pre><code>&lt;img src="foto.jpg" alt="..."&gt;</code></pre>
                     </div>
                 </div>
@@ -141,7 +149,7 @@
                 <br>
                 <div class="caixa-bom-contraste">
                     <p><strong>✅ Bom Contraste:</strong> Texto escuro num fundo claro(ou claro num fundo escuro).
-                        Leitura confortável e validada.
+                        Leitura mais confortável. O contraste deve ser medido para confirmar conformidade.
                     </p>
                 </div>
 
@@ -246,6 +254,150 @@
                     <p>Clique no botão <strong>"Ativar Narrador"</strong> no topo da página e navegue pelas abas para
                         ouvir a leitura automática dos conteúdos.</p>
                 </div>
+            </div>
+        </section>
+
+
+        <!-- NOVAS ATIVIDADES EDUCACIONAIS -->
+
+        <!-- SEÇÃO DE VIDEOAULAS -->
+        <section id="videoaulas" class="secao-spa">
+            <div class="desafio">
+                <h2>Videoaulas</h2>
+
+                <p>
+                    Assista às aulas curtas e consulte as legendas ou
+                    transcrições para acompanhar o conteúdo de diferentes maneiras.
+                </p>
+
+                <div class="video-grid">
+
+                    <!-- VIDEOAULA 1 -->
+                    <article class="video-card">
+                        <h3>Videoaula 1 — Botões e textos alternativos</h3>
+
+                        <p>
+                            Aprenda sobre elementos HTML semânticos
+                            e descrições de imagens.
+                        </p>
+
+                        <div class="video-wrapper">
+                            <iframe src="https://youtube.com/embed/UEbiY4aUHRg"
+                                title="Videoaula 1 — Botões e textos alternativos" allowfullscreen>
+                            </iframe>
+                    </article>
+
+                    <!-- VIDEOAULA 2 -->
+                    <article class="video-card">
+                        <h3>Videoaula 2 — Contraste e Cores</h3>
+
+                        <p>
+                            Entenda como o contraste e o uso de informações
+                            além das cores ajudam na leitura.
+                        </p>
+
+                        <div class="video-wrapper">
+                            <iframe src="https://youtube.com/embed/nlzLVenE-w0"
+                                title="Videoaula 2 — Botões e textos alternativos" allowfullscreen>
+                            </iframe>
+                        </div>
+                    </article>
+
+                    <!-- VIDEOAULA 3 -->
+                    <article class="video-card">
+                        <h3>Videoaula 3 — Recursos interativos</h3>
+
+                        <p>
+                            Conheça o modo escuro, a lupa e a síntese de voz
+                            do projeto.
+                        </p>
+
+                        <div class="video-wrapper">
+                            <iframe src="https://youtube.com/embed/xlAzp1bBoBw"
+                                title="Videoaula 3 - Recursos Interativos" allowfullscreen>
+                            </iframe>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <section id="quiz" class="secao-spa">
+            <div class="desafio">
+                <h2>Quiz: teste seus conhecimentos</h2>
+                <p>Responda às perguntas sobre acessibilidade web e confira seu resultado.</p>
+                <div id="quiz-container" class="atividade-box">
+                    <div class="quiz-topo"><span id="quiz-progresso">Pergunta 1 de 5</span><span id="quiz-pontos">0
+                            acertos</span></div>
+                    <h3 id="quiz-pergunta"></h3>
+                    <div id="quiz-opcoes" class="quiz-opcoes"></div>
+                    <p id="quiz-feedback" class="feedback-quiz" aria-live="polite"></p>
+                    <div class="atividade-acoes">
+                        <button id="quiz-proximo" class="botao-acao-principal" type="button" disabled>Próxima
+                            pergunta</button>
+                        <button id="quiz-reiniciar" class="botao-secundario" type="button" hidden>Refazer quiz</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="verificador" class="secao-spa">
+            <div class="desafio">
+                <h2>Verificador de contraste</h2>
+                <p>Escolha as cores do texto e do fundo para calcular a relação de contraste segundo a fórmula WCAG.</p>
+                <div class="atividade-box">
+                    <div class="campos-cores">
+                        <label>Cor do texto <input type="color" id="cor-texto" value="#222222"></label>
+                        <label>Cor do fundo <input type="color" id="cor-fundo" value="#FFFFFF"></label>
+                    </div>
+                    <div id="amostra-contraste" class="amostra-contraste" aria-live="polite">
+                        <strong>Exemplo de texto</strong>
+                        <span>Visualização da combinação escolhida.</span>
+                    </div>
+                    <div class="resultado-contraste" aria-live="polite">
+                        <p>Relação de contraste: <strong id="valor-contraste">—</strong></p>
+                        <p id="status-contraste">Selecione as cores para verificar.</p>
+                        <ul>
+                            <li>Texto normal: mínimo 4,5:1 (AA)</li>
+                            <li>Texto grande: mínimo 3:1 (AA)</li>
+                            <li>AAA: 7:1 para texto normal e 4,5:1 para texto grande</li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="nota-funcionalidade">O resultado é uma verificação orientativa de contraste de cores. Ele não
+                    substitui uma auditoria completa de acessibilidade.</p>
+            </div>
+        </section>
+
+        <section id="checklist" class="secao-spa">
+            <div class="desafio">
+                <h2>Checklist básico de acessibilidade</h2>
+                <p>Marque os itens que seu site já atende. Use a lista como apoio para uma primeira revisão.</p>
+                <div class="atividade-box">
+                    <div class="checklist-lista" id="checklist-lista">
+                        <label><input type="checkbox"> As imagens informativas possuem texto alternativo
+                            adequado.</label>
+                        <label><input type="checkbox"> Os botões e links possuem nomes claros.</label>
+                        <label><input type="checkbox"> É possível navegar pelos controles usando apenas o
+                            teclado.</label>
+                        <label><input type="checkbox"> O foco do teclado está sempre visível.</label>
+                        <label><input type="checkbox"> O contraste entre texto e fundo foi verificado.</label>
+                        <label><input type="checkbox"> As informações não dependem somente das cores.</label>
+                        <label><input type="checkbox"> Os vídeos possuem legendas sincronizadas.</label>
+                        <label><input type="checkbox"> Os campos de formulário possuem rótulos.</label>
+                        <label><input type="checkbox"> A página funciona em telas pequenas.</label>
+                        <label><input type="checkbox"> O idioma principal da página está declarado no HTML.</label>
+                    </div>
+                    <div class="checklist-resumo">
+                        <strong id="checklist-contagem">0 de 10 itens verificados</strong>
+                        <div class="barra-progresso"><span id="checklist-progresso"></span></div>
+                        <button type="button" class="botao-secundario" id="checklist-limpar">Limpar marcações</button>
+                    </div>
+                </div>
+                <p class="nota-funcionalidade">Este checklist é educativo e não certifica que um site esteja totalmente
+                    acessível.</p>
             </div>
         </section>
 
