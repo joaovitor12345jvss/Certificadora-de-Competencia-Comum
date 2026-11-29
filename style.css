@@ -335,8 +335,15 @@ code {
     border: 0;
     border-top: 1px solid var(--borda-card);
 }
+
 /* Lupa circular que acompanha o ponteiro */
-.acoes-acessibilidade { display: flex; gap: 10px; flex-wrap: wrap; justify-content: flex-end; }
+.acoes-acessibilidade {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
 .lupa {
     display: none;
     position: fixed;
@@ -348,15 +355,283 @@ code {
     pointer-events: none;
     z-index: 9999;
     background: var(--bg-body);
-    box-shadow: 0 6px 22px rgba(0,0,0,.35);
+    box-shadow: 0 6px 22px rgba(0, 0, 0, .35);
 }
-.lupa.ativa { display: block; }
+
+.lupa.ativa {
+    display: block;
+}
+
 .lupa iframe {
     position: absolute;
     border: 0;
     pointer-events: none;
     transform-origin: 0 0;
 }
+
 @media (prefers-reduced-motion: reduce) {
-    .lupa { transition: none; }
+    .lupa {
+        transition: none;
+    }
+}
+
+
+/* ==========================================
+   NOVAS ATIVIDADES E MELHORIAS DE ACESSIBILIDADE
+========================================== */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+    outline: 3px solid #D69E2E;
+    outline-offset: 3px;
+}
+
+.video-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.video-card,
+.atividade-box {
+    background: var(--bg-card);
+    border: 1px solid var(--borda-card);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 18px;
+}
+
+.video-card h3 {
+    margin-bottom: 10px;
+}
+
+.status-video {
+    margin-top: 14px;
+    padding: 10px;
+    background: var(--bg-destaque);
+    border-radius: 6px;
+    color: var(--texto-principal);
+    font-size: .92rem;
+}
+
+.nota-funcionalidade {
+    margin-top: 16px;
+    color: var(--texto-secundario);
+    font-size: .9rem;
+}
+
+.quiz-topo,
+.atividade-acoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.quiz-topo {
+    color: var(--texto-secundario);
+    font-size: .92rem;
+    margin-bottom: 18px;
+}
+
+.quiz-opcoes {
+    display: grid;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.opcao-quiz,
+.botao-secundario {
+    border: 1px solid var(--borda-card);
+    background: var(--bg-body);
+    color: var(--texto-principal);
+    border-radius: 7px;
+    padding: 12px 15px;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+}
+
+.opcao-quiz:hover:not(:disabled),
+.botao-secundario:hover {
+    border-color: var(--cor-primaria);
+}
+
+.opcao-quiz:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.opcao-quiz.correta {
+    border: 2px solid var(--texto-sucesso);
+    background: var(--bg-sucesso);
+}
+
+.opcao-quiz.incorreta {
+    border: 2px solid var(--texto-erro);
+    background: var(--bg-erro);
+}
+
+.feedback-quiz {
+    margin-top: 14px;
+    min-height: 1.5em;
+}
+
+.atividade-acoes {
+    justify-content: flex-start;
+    margin-top: 14px;
+}
+
+.botao-acao-principal:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.campos-cores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-bottom: 18px;
+}
+
+.campos-cores label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+}
+
+.campos-cores input[type="color"] {
+    width: 56px;
+    height: 42px;
+    border: 1px solid var(--borda-card);
+    border-radius: 6px;
+    background: var(--bg-card);
+    cursor: pointer;
+}
+
+.amostra-contraste {
+    min-height: 110px;
+    padding: 22px;
+    border: 1px solid var(--borda-card);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+}
+
+.resultado-contraste {
+    margin-top: 18px;
+}
+
+.resultado-contraste ul {
+    margin: 10px 0 0 22px;
+    color: var(--texto-secundario);
+}
+
+.status-ok {
+    color: var(--texto-sucesso);
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.status-atencao {
+    color: var(--texto-erro);
+    font-weight: 700;
+    margin-top: 5px;
+}
+
+.checklist-lista {
+    display: grid;
+    gap: 13px;
+}
+
+.checklist-lista label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+    color: var(--texto-principal);
+}
+
+.checklist-lista input {
+    margin-top: 5px;
+    accent-color: var(--cor-primaria);
+}
+
+.checklist-resumo {
+    margin-top: 22px;
+}
+
+.barra-progresso {
+    height: 10px;
+    background: var(--borda-card);
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 10px 0 16px;
+}
+
+.barra-progresso span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--cor-primaria);
+    transition: width .2s ease;
+}
+
+.resultado-final {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.resultado-final p {
+    margin: 12px 0;
+}
+
+@media (max-width: 600px) {
+    .header-topo-acoes {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .acoes-acessibilidade {
+        justify-content: center;
+    }
+
+    .nav-spa {
+        justify-content: stretch;
+    }
+
+    .nav-btn {
+        flex: 1 1 42%;
+    }
+
+    .card-intro,
+    .desafio {
+        padding: 20px;
+    }
+
+    .campos-cores {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+/* Player de vídeo */
+.video-card video {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 15px;
+    border-radius: 8px;
+    background-color: #000;
+}
+
+/* Destaque de acessibilidade ao navegar pelo teclado */
+.video-card video:focus-visible {
+    outline: 3px solid var(--cor-primaria);
+    outline-offset: 4px;
 }
