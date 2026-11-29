@@ -21,3 +21,6 @@ Este projeto será estruturado da seguinte forma:
 *   **Página Web Interativa (Conteúdo Textual):** Uma página web servirá como base teórica, apresentando os conceitos de forma visual e guiada.
 *   **Videoaulas:** Pílulas de conhecimento em formato de vídeos curtos (5 a 7 minutos), projetados obrigatoriamente com recursos de acessibilidade, como legendas.
 *   **Prática de Código Integrada:** O ensino de código não será isolado. O usuário poderá comparar e testar trechos de código acessível versus inacessível diretamente como parte integrante da aula. Utilizando de gamificação para aprender na prática bons hábitos para projetar páginas web de maneira acessivel para todos.
+
+## Page
+Site hospedado em Github Pages, Link: https://joaovitor12345jvss.github.io/Certificadora-de-Competencia-Comum/
