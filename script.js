@@ -224,3 +224,145 @@ function alternarNarrador() {
         sintetizador.cancel();
     }
 }
+
+/* ==========================================
+   ATIVIDADES EDUCACIONAIS
+========================================== */
+
+// Quiz de acessibilidade
+const perguntasQuiz = [
+    { pergunta: 'Qual elemento HTML é mais adequado para criar um botão de ação?', opcoes: ['<div>', '<button>', '<span>'], correta: 1, explicacao: 'A tag button já oferece semântica e interação por teclado.' },
+    { pergunta: 'Para que serve o atributo alt em uma imagem informativa?', opcoes: ['Definir o tamanho da imagem', 'Fornecer uma descrição textual', 'Mudar a cor da imagem'], correta: 1, explicacao: 'O texto alternativo transmite a informação da imagem a quem utiliza leitor de tela.' },
+    { pergunta: 'Qual contraste mínimo WCAG AA é recomendado para texto normal?', opcoes: ['2:1', '3:1', '4,5:1'], correta: 2, explicacao: 'Para texto normal, o critério AA exige relação mínima de 4,5:1.' },
+    { pergunta: 'Por que não devemos transmitir um erro somente pela cor vermelha?', opcoes: ['Porque todos enxergam igual', 'Porque algumas pessoas podem não distinguir a cor', 'Porque vermelho não pode ser usado'], correta: 1, explicacao: 'Combine cor com texto, ícone ou outra indicação compreensível.' },
+    { pergunta: 'Qual tecla normalmente move o foco para o próximo controle?', opcoes: ['Tab', 'Esc', 'Caps Lock'], correta: 0, explicacao: 'A tecla Tab permite avançar entre elementos interativos.' }
+];
+let indicePergunta = 0;
+let acertosQuiz = 0;
+let respondeuQuiz = false;
+
+function renderizarPergunta() {
+    const pergunta = perguntasQuiz[indicePergunta];
+    const titulo = document.getElementById('quiz-pergunta');
+    const opcoes = document.getElementById('quiz-opcoes');
+    const feedback = document.getElementById('quiz-feedback');
+    const proximo = document.getElementById('quiz-proximo');
+    if (!titulo || !opcoes) return;
+
+    document.getElementById('quiz-progresso').textContent = `Pergunta ${indicePergunta + 1} de ${perguntasQuiz.length}`;
+    document.getElementById('quiz-pontos').textContent = `${acertosQuiz} ${acertosQuiz === 1 ? 'acerto' : 'acertos'}`;
+    titulo.textContent = pergunta.pergunta;
+    opcoes.replaceChildren();
+    feedback.textContent = '';
+    respondeuQuiz = false;
+    proximo.disabled = true;
+    proximo.textContent = indicePergunta === perguntasQuiz.length - 1 ? 'Ver resultado' : 'Próxima pergunta';
+
+    pergunta.opcoes.forEach((opcao, i) => {
+        const botao = document.createElement('button');
+        botao.type = 'button';
+        botao.className = 'opcao-quiz';
+        botao.textContent = opcao;
+        botao.addEventListener('click', () => responderPergunta(i));
+        opcoes.appendChild(botao);
+    });
+}
+
+function responderPergunta(escolha) {
+    if (respondeuQuiz) return;
+    respondeuQuiz = true;
+    const pergunta = perguntasQuiz[indicePergunta];
+    const botoes = [...document.querySelectorAll('.opcao-quiz')];
+    botoes.forEach((botao, i) => {
+        botao.disabled = true;
+        if (i === pergunta.correta) botao.classList.add('correta');
+        if (i === escolha && i !== pergunta.correta) botao.classList.add('incorreta');
+    });
+    const acertou = escolha === pergunta.correta;
+    if (acertou) acertosQuiz++;
+    document.getElementById('quiz-pontos').textContent = `${acertosQuiz} ${acertosQuiz === 1 ? 'acerto' : 'acertos'}`;
+    document.getElementById('quiz-feedback').textContent = `${acertou ? 'Resposta correta! ' : 'Não foi dessa vez. '}${pergunta.explicacao}`;
+    document.getElementById('quiz-proximo').disabled = false;
+}
+
+function avancarQuiz() {
+    if (!respondeuQuiz) return;
+    if (indicePergunta < perguntasQuiz.length - 1) {
+        indicePergunta++;
+        renderizarPergunta();
+        return;
+    }
+    document.getElementById('quiz-container').innerHTML = `
+        <div class="resultado-final">
+            <h3>Você concluiu o quiz!</h3>
+            <p>Seu resultado: <strong>${acertosQuiz} de ${perguntasQuiz.length}</strong> respostas corretas.</p>
+            <p>${acertosQuiz === perguntasQuiz.length ? 'Excelente! Você acertou todas.' : acertosQuiz >= 3 ? 'Muito bem! Continue praticando.' : 'Continue estudando e tente novamente.'}</p>
+            <button type="button" class="botao-acao-principal" id="quiz-reiniciar-final">Refazer quiz</button>
+        </div>`;
+    document.getElementById('quiz-reiniciar-final').addEventListener('click', reiniciarQuiz);
+}
+
+function reiniciarQuiz() {
+    indicePergunta = 0;
+    acertosQuiz = 0;
+    const container = document.getElementById('quiz-container');
+    container.innerHTML = `
+        <div class="quiz-topo"><span id="quiz-progresso">Pergunta 1 de 5</span><span id="quiz-pontos">0 acertos</span></div>
+        <h3 id="quiz-pergunta"></h3><div id="quiz-opcoes" class="quiz-opcoes"></div>
+        <p id="quiz-feedback" class="feedback-quiz" aria-live="polite"></p>
+        <div class="atividade-acoes"><button id="quiz-proximo" class="botao-acao-principal" type="button" disabled>Próxima pergunta</button></div>`;
+    document.getElementById('quiz-proximo').addEventListener('click', avancarQuiz);
+    renderizarPergunta();
+}
+
+function luminanciaRelativa(hex) {
+    const valor = hex.replace('#', '');
+    const rgb = [0, 2, 4].map(pos => parseInt(valor.slice(pos, pos + 2), 16) / 255);
+    const linear = rgb.map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+}
+
+function atualizarContraste() {
+    const texto = document.getElementById('cor-texto')?.value;
+    const fundo = document.getElementById('cor-fundo')?.value;
+    if (!texto || !fundo) return;
+    const l1 = luminanciaRelativa(texto);
+    const l2 = luminanciaRelativa(fundo);
+    const razao = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    document.getElementById('valor-contraste').textContent = `${razao.toFixed(2).replace('.', ',')}:1`;
+    document.getElementById('amostra-contraste').style.color = texto;
+    document.getElementById('amostra-contraste').style.backgroundColor = fundo;
+    const status = document.getElementById('status-contraste');
+    const normal = razao >= 4.5;
+    const grande = razao >= 3;
+    status.textContent = `${normal ? 'AA para texto normal' : 'Não atende AA para texto normal'}; ${grande ? 'AA para texto grande' : 'Não atende AA para texto grande'}.`;
+    status.className = normal ? 'status-ok' : 'status-atencao';
+}
+
+function atualizarChecklist() {
+    const itens = [...document.querySelectorAll('#checklist-lista input[type="checkbox"]')];
+    const marcados = itens.filter(item => item.checked).length;
+    document.getElementById('checklist-contagem').textContent = `${marcados} de ${itens.length} itens verificados`;
+    document.getElementById('checklist-progresso').style.width = `${(marcados / itens.length) * 100}%`;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const quizProximo = document.getElementById('quiz-proximo');
+    if (quizProximo) quizProximo.addEventListener('click', avancarQuiz);
+    const quizReiniciar = document.getElementById('quiz-reiniciar');
+    if (quizReiniciar) quizReiniciar.addEventListener('click', reiniciarQuiz);
+    if (document.getElementById('quiz-pergunta')) renderizarPergunta();
+
+    ['cor-texto', 'cor-fundo'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', atualizarContraste);
+    });
+    atualizarContraste();
+
+    document.querySelectorAll('#checklist-lista input[type="checkbox"]').forEach(item => {
+        item.addEventListener('change', atualizarChecklist);
+    });
+    document.getElementById('checklist-limpar')?.addEventListener('click', () => {
+        document.querySelectorAll('#checklist-lista input[type="checkbox"]').forEach(item => item.checked = false);
+        atualizarChecklist();
+    });
+});
