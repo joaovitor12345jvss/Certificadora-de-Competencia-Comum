@@ -24,3 +24,13 @@ Este projeto será estruturado da seguinte forma:
 
 ## Page
 Site hospedado em Github Pages, Link: https://joaovitor12345jvss.github.io/Certificadora-de-Competencia-Comum/
+
+## Licença
+Este é um **Recurso Educacional Aberto (REA)**, licenciado sob a
+**[Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.pt-br)**.
+
+Você tem liberdade para **compartilhar** (copiar e redistribuir em qualquer meio ou formato) e **adaptar** (remixar, transformar e criar a partir do material) para qualquer finalidade, inclusive comercial, desde que seja dada a **devida atribuição** aos autores.
+
+O texto completo da licença está no arquivo [`LICENSE`](LICENSE).
+
+> © 2026 João Vitor Souza Santiago, Vinicius Campeao Fernandes, Gabriel Mohamad Zouein Xavier, Abner Eduardo de Brito Torres e Eduardo Henryque Camargo Silva — *Descomplica Web: O Guia para a Acessibilidade Interativa*. Licenciado sob CC BY 4.0.
